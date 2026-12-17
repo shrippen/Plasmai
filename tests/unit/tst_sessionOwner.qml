@@ -33,7 +33,7 @@ TestCase {
         property var dataSource: null
         property var connection: ({ url: "http://a.test", token: "tok" })
         property var timer: ({ followId: function() {}, apply: function(ts) { timerApplied.push(ts) } })
-        property var filmDay: ({ context: function() { return {} } })
+        property var filmDay: ({ context: function() { return {} }, forgetMemo: function() { } })
         property var catalog: ({ invalidate: function() { cleared++ } })
         function entriesWritten() { cleared++ }
         function refresh() { }

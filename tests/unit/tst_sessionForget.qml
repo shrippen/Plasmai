@@ -27,7 +27,10 @@ TestCase {
                 function fetchTripSuggestions(url, token, range, cb) { hold([cb]) }
                 function detectDrehzettel(url, token, options, cb) { hold([cb]) }
                 function fetchTimesheetsRange(url, token, begin, end, cb) { }
+                function patchTimesheet(url, token, id, fields, cb) { hold([cb]) }
+                function putFilmDay(url, token, projectId, date, patch, cb) { hold([cb]) }
             }
+            function entriesWritten() { }
             property var connection: QtObject {
                 property bool configured: true
                 property int generation: 0
@@ -161,7 +164,6 @@ TestCase {
         const fd = f.filmDay
         fd.mode = FilmDaySync.Mode.SERVER
         fd.ping = { a: 1 }
-        fd.memo = { engagements: { x: 1 } }
         fd.dayTimesheet = { id: 1 }
         fd.dayServer = { id: 2 }
         fd.dayMode = FilmDaySync.Mode.SERVER
@@ -171,7 +173,6 @@ TestCase {
         f.connection.generation++
         compare(fd.mode, FilmDaySync.Mode.NO_PLUGIN)
         compare(fd.ping, null)
-        compare(fd.memo.engagements, undefined)
         compare(fd.dayTimesheet, null)
         compare(fd.dayServer, null)
         compare(fd.dayMode, "")
@@ -191,5 +192,25 @@ TestCase {
         compare(f.filmDay.mode, FilmDaySync.Mode.NO_PLUGIN)
         verify(!f.filmDay.loading)
         verify(!opened)
+    }
+
+    // A save answered after the switch must not become what the new profile's next save compares with.
+    function test_late_film_day_saves_leave_no_state() {
+        const f = make()
+        const fd = f.filmDay
+        fd.mode = FilmDaySync.Mode.SERVER
+        fd.dayMode = FilmDaySync.Mode.SERVER
+        fd.dayServer = { id: 2, breakMinutes: 30 }
+        fd.noteEntry = { id: 1 }
+        let answered = 0
+        fd.saveNote("old note", function() { answered++ })
+        fd.saveExtras({ projectId: 1, date: new Date(), fields: { breakMinutes: 45 } }, function() { answered++ }, function() { })
+        compare(held.length, 2)
+        f.connection.generation++
+        held[0]({ ok: true, data: { id: 1, description: "old note" } })
+        held[1]({ ok: true, data: { id: 2 } })
+        compare(answered, 2, "the view still hears of its save")
+        compare(fd.savedNote, "")
+        compare(fd.dayServer, null)
     }
 }

@@ -122,7 +122,7 @@ QtObject {
     function ownerChanged() {
         session.catalog.invalidate()
         session.timer.apply(null)
-        FilmDaySync.restoreMemo(session.filmDay.context(), {})
+        session.filmDay.forgetMemo()
         session.entriesWritten()
     }
 
