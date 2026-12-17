@@ -89,18 +89,26 @@ QtObject {
         }))
     }
 
-    /** Another profile or account: the plugin, the shown day and the loads on their way are the old one's. */
+    /**
+     * Another profile or account: the plugin, the shown day and the loads on their way are the old
+     * one's. The memo stays: its keys hold the profile, and a switch counts the generation again
+     * after the new profile's saved days were read. Another account empties it (forgetMemo).
+     */
     function forget() {
         loadSerial++
         mode = FilmDaySync.Mode.NO_PLUGIN
         ping = null
-        memo = ({})
         dayTimesheet = null
         dayServer = null
         dayMode = ""
         noteEntry = null
         savedNote = ""
         loading = false
+    }
+
+    /** The profile has another owner: no answer kept in memory is theirs. */
+    function forgetMemo() {
+        memo = ({})
     }
 
     /**
@@ -258,11 +266,14 @@ QtObject {
     function saveExtras(req, callback, earnings) {
         const c = session.connection
         const dateStr = DTF.localDateString(req.date)
+        // c.current: after a switch the answer is the old profile's; the view still hears of its save.
+        const keep = c.current(function(server) { dayServer = server })
+        const showEarnings = c.current(earnings)
         FilmDaySync.saveExtras(context(), {
             projectId: req.projectId, dateStr: dateStr, fields: req.fields, server: dayServer, dayMode: dayMode
         }, function(result) {
             if (result.server) {
-                dayServer = result.server
+                keep(result.server)
             }
             callback(result)
             if (result.extras !== "saved" || !KimaiApi.drehzettelHasFeature(ping, "daySummary")) {
@@ -270,7 +281,7 @@ QtObject {
             }
             c.tracker.fetchDaySummary(c.url, c.token, req.projectId, dateStr, function(sres) {
                 if (sres.ok && sres.data && typeof sres.data.payCents === "number") {
-                    earnings(sres.data.payCents)
+                    showEarnings(sres.data.payCents)
                 }
             })
         })
@@ -278,11 +289,12 @@ QtObject {
 
     /** The note is the entry's description; before the entry exists it goes with Start / Save. */
     function saveNote(text, callback) {
+        const keep = session.connection.current(function(note) { savedNote = note })
         FilmDaySync.saveNote(context(), {
             timesheetId: noteEntry ? noteEntry.id : null, note: text, previous: savedNote
         }, function(result) {
             if (result.saved === "saved") {
-                savedNote = result.note
+                keep(result.note)
                 session.entriesWritten()
             }
             callback(result)
