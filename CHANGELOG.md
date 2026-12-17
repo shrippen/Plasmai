@@ -6,7 +6,7 @@
 
 ### English
 
-Your data stays where it belongs: changes made offline go only to the server and account they were made for, and a profile switch leaves nothing of the previous profile behind. The app and the widget now check, word and report things the same way.
+Your data stays where it belongs: changes made offline go only to the server and account they were made for, and a profile switch clears the previous profile's lists at once. The app and the widget now check, word and report things the same way.
 
 #### New
 - Offline changes made for another server or account are listed on their own, with the way to send them: enter the old address or token again, or discard them.
@@ -42,7 +42,7 @@ All changes: https://github.com/shrippen/Plasmai/compare/v2.7.0...v2.8.0
 
 ### Deutsch
 
-Deine Daten bleiben, wo sie hingehören: Offline gemachte Änderungen gehen nur an den Server und das Konto, für die sie gedacht waren, und ein Profilwechsel lässt nichts vom vorigen Profil stehen. App und Widget prüfen, formulieren und melden jetzt gleich.
+Deine Daten bleiben, wo sie hingehören: Offline gemachte Änderungen gehen nur an den Server und das Konto, für die sie gedacht waren, und ein Profilwechsel leert die Listen des vorigen Profils sofort. App und Widget prüfen, formulieren und melden jetzt gleich.
 
 #### Neu
 - Offline-Änderungen für einen anderen Server oder ein anderes Konto stehen in einer eigenen Liste, mit dem Weg, sie zu senden: die alte Adresse oder das alte Token wieder eintragen, oder sie verwerfen.

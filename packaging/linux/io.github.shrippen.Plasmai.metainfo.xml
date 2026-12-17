@@ -92,7 +92,7 @@
     <release version="2.8.0" date="2026-12-17">
       <description>
         <p>Offline changes go only to the server and account they were made for, and a profile
-        switch leaves no data of the previous profile. The app checks times, reports errors and
+        switch clears the previous profile's lists. The app checks times, reports errors and
         notifies like the widget.</p>
       </description>
     </release>
