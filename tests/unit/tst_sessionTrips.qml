@@ -40,6 +40,7 @@ TestCase {
                 property string token: "t"
                 property var profile: null
                 property var tracker: fake.tracker
+                function current(cb) { return cb }
             }
             property var settings: QtObject {
                 property bool showTrips: true

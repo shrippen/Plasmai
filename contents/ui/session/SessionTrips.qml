@@ -47,28 +47,38 @@ QtObject {
             return
         }
         const cache = KimaiApi.parsePluginCache(session.settings.pluginProbesJson)
-        c.tracker.detectMileage(c.url, c.token, { cache: cache, key: key, force: probe === Ui.Session.Probe.Fresh }, function(det) {
+        // c.current: an answer for the previous profile is dropped.
+        c.tracker.detectMileage(c.url, c.token, { cache: cache, key: key, force: probe === Ui.Session.Probe.Fresh }, c.current(function(det) {
             state = det.state
             ping = det.data || null
             if (det.cacheEntry) {
                 session.settings.mergeMaps({ pluginProbesJson: JSON.stringify(KimaiApi.storePluginCache(cache, key, det.cacheEntry)) })
             }
             if (available && !meta) {
-                c.tracker.fetchMileageMeta(c.url, c.token, function(r) {
+                c.tracker.fetchMileageMeta(c.url, c.token, c.current(function(r) {
                     if (r.ok) {
                         meta = r.data
                     }
-                })
-                c.tracker.fetchVehicles(c.url, c.token, function(r) {
+                }))
+                c.tracker.fetchVehicles(c.url, c.token, c.current(function(r) {
                     if (r.ok) {
                         vehicles = r.data
                     }
-                })
+                }))
             }
             if (callback) {
                 callback()
             }
-        })
+        }))
+    }
+
+    /** Another profile or account: the plugin and its data are asked again. */
+    function forget() {
+        state = KimaiApi.PluginState.UNKNOWN
+        ping = null
+        meta = null
+        vehicles = []
+        profileKey = ""
     }
 
     /** query: { from, to } with the dateRange feature, else { year[, month] }. */
@@ -80,7 +90,7 @@ QtObject {
     /** range: { from, to } (the dateRange feature) or none: every open suggestion. */
     function fetchSuggestions(callback, range) {
         const c = session.connection
-        c.tracker.fetchTripSuggestions(c.url, c.token, range || null, callback)
+        c.tracker.fetchTripSuggestions(c.url, c.token, range || null, c.current(callback))
     }
 
     /**
@@ -170,4 +180,6 @@ QtObject {
             }
         }
     }
+
+    Component.onCompleted: session.connection.generationChanged.connect(forget)
 }

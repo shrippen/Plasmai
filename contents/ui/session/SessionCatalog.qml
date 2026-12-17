@@ -101,6 +101,16 @@ QtObject {
         }))
     }
 
+    /** Another profile or account: its catalog is not the old one's (the next refresh loads it). */
+    function forget() {
+        projects = []
+        customers = []
+        customersById = ({})
+        activities = []
+        activitiesByProject = ({})
+        loaded = false
+    }
+
     /** The next refresh asks the server, not the cache (a reload, a new project). */
     function invalidate() {
         CatalogCache.clear()
@@ -139,7 +149,8 @@ QtObject {
             return
         }
         const c = session.connection
-        c.tracker.loadActivities(c.url, c.token, projectId, function(result) {
+        // c.current: an answer for the previous profile is dropped (the same project id may exist there).
+        c.tracker.loadActivities(c.url, c.token, projectId, c.current(function(result) {
             if (!result.ok) {
                 callback(Pickers.activityPickerItems(activities, projectId, projectById(projectId), customersById))
                 return
@@ -148,7 +159,7 @@ QtObject {
             copy[String(projectId)] = result.data || []
             activitiesByProject = copy
             callback(Pickers.activityPickerItems(result.data || [], projectId, projectById(projectId), customersById))
-        })
+        }))
     }
 
     /** Project, activity and customer objects filled in from the catalog. */
@@ -259,4 +270,6 @@ QtObject {
         }
         return out
     }
+
+    Component.onCompleted: session.connection.generationChanged.connect(forget)
 }

@@ -168,6 +168,41 @@ TestCase {
         compare(disk(), before, "nothing was written")
     }
 
+    function withFilmDay(id) {
+        const file = files["offline-state-tui-" + id]
+        file.filmDays = { days: { "2026-09-27": { timesheets: { at: 1, result: { ok: true, data: [{ id: 9 }] } } } },
+                          engagements: {}, productionDays: {} }
+    }
+
+    function savedFilmDay(s) {
+        const days = (s.filmDay.memo.days || {})[s.filmDay.profileKey] || {}
+        return days["2026-09-27"]
+    }
+
+    // The generation counts twice on a switch (profile, then token); the saved film days are read in between.
+    function test_savedFilmDaysSurviveASwitch() {
+        withFilmDay("p1")
+        withFilmDay("p2")
+        const s = openFirst()
+        verify(savedFilmDay(s), "p1 at the start")
+        switchTo(s, "p2")
+        verify(savedFilmDay(s), "p2 after the switch")
+        switchTo(s, "p1")
+        verify(savedFilmDay(s), "p1 after coming back")
+    }
+
+    // Another token on the same profile: the film days of the account before are gone.
+    function test_anotherAccountDropsTheFilmDays() {
+        withFilmDay("p1")
+        const s = openFirst()
+        verify(savedFilmDay(s))
+        const other = backend()
+        other.loadToken = function(_ds, _id, cb) { cb("T9", null) }
+        Platform.setBackend(other)
+        switchTo(s, "p1")
+        verify(!savedFilmDay(s))
+    }
+
     function openFirst() {
         const s = createTemporaryObject(sessionComponent, this)
         s.open()

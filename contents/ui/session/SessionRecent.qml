@@ -24,6 +24,12 @@ QtObject {
         }))
     }
 
+    /** Another profile or account: its entries are not the old one's. */
+    function forget() {
+        list = []
+        loaded = false
+    }
+
     /** Names from a catalog that came after the list. */
     function rehydrate() {
         show(session.catalog.hydrate(list))
@@ -35,4 +41,6 @@ QtObject {
             list = fresh
         }
     }
+
+    Component.onCompleted: session.connection.generationChanged.connect(forget)
 }
