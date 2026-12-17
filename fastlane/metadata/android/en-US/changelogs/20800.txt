@@ -1,0 +1,1 @@
+Plasmai 2.8.0: Offline changes go only to the server and account they were made for; a profile switch clears the old lists at once. The app checks begin and end, says when saving fails, and sends one notification per start. If you never changed them: work day 08:00-18:00, idle after 15 minutes.
