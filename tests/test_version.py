@@ -1,6 +1,6 @@
 """The version stands in metadata.json (KPlugin.Version); the builds read it from there
 (app/CMakeLists.txt, translate/extract.sh, scripts/bump-build.sh). The files no build reads
-must say the same, or a release ships with a forgotten place (AUDIT.md, finding 2)."""
+must say the same, or a release ships with a forgotten place."""
 
 import json
 import re
