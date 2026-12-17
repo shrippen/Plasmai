@@ -76,7 +76,8 @@ QtObject {
             return
         }
         const cache = KimaiApi.parsePluginCache(session.settings.pluginProbesJson)
-        FilmDaySync.resolveMode(c.url, c.token, profileId, cache, { force: probe === Ui.Session.Probe.Fresh, tracker: c.tracker }, function(r) {
+        // c.current: an answer for the previous profile is dropped (forget ends the loading).
+        FilmDaySync.resolveMode(c.url, c.token, profileId, cache, { force: probe === Ui.Session.Probe.Fresh, tracker: c.tracker }, c.current(function(r) {
             mode = r.mode
             ping = r.ping
             if (r.probeCache) {
@@ -85,7 +86,21 @@ QtObject {
             if (callback) {
                 callback()
             }
-        })
+        }))
+    }
+
+    /** Another profile or account: the plugin, the shown day and the loads on their way are the old one's. */
+    function forget() {
+        loadSerial++
+        mode = FilmDaySync.Mode.NO_PLUGIN
+        ping = null
+        memo = ({})
+        dayTimesheet = null
+        dayServer = null
+        dayMode = ""
+        noteEntry = null
+        savedNote = ""
+        loading = false
     }
 
     /**
@@ -273,4 +288,6 @@ QtObject {
             callback(result)
         })
     }
+
+    Component.onCompleted: session.connection.generationChanged.connect(forget)
 }

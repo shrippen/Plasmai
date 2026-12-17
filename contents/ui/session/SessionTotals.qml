@@ -63,6 +63,25 @@ QtObject {
         }))
     }
 
+    /** Another profile or account: its totals, targets and user are not the old one's. */
+    function forget() {
+        todaySeconds = 0
+        weekSeconds = 0
+        todayTargetSeconds = 0
+        weekTargetSeconds = 0
+        weekEffectiveTargetSeconds = 0
+        hasWorkContract = false
+        prefs = ({})
+        absences = []
+        publicHolidays = []
+        todayEntries = []
+        weekEntries = []
+        todayCreditSeconds = 0
+        weekCreditSeconds = 0
+        elapsedAnchor = 0
+        memo = ({})
+    }
+
     /** Names from a catalog that came after the entries. */
     function rehydrate() {
         show(session.catalog.hydrate(weekEntries), session.catalog.hydrate(todayEntries))
@@ -85,4 +104,6 @@ QtObject {
             return key === "duration" && this && this.begin && !this.end ? undefined : value
         })
     }
+
+    Component.onCompleted: session.connection.generationChanged.connect(forget)
 }
