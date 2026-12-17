@@ -13,26 +13,28 @@ Your data stays where it belongs: changes made offline go only to the server and
 - Terminal: the key u opens the list of unsent changes, to send them again or discard them.
 
 #### Improved
-- Error messages show what the server answered, with a hint for missing access, missing entries and server faults. A missing field is named instead of asking you to set up address and token.
-- Offline changes that cannot be saved or read say so in the status line. An unreadable file is kept under another name, never overwritten.
+- Error messages show what the server answered, with a hint for missing access and server faults. A missing field is named instead of asking you to set up address and token.
+- Offline changes that cannot be saved or read say so in the status line. A damaged file is kept under another name, never overwritten. While a file cannot be read, new changes are kept in memory only.
 - App: one notification per start instead of two, and a switch of activity is told, as in the widget. Widget: "Tracking in progress" now follows the setting for start notifications.
-- App: statistics load four weeks ahead and keep them, so switching between days and weeks no longer waits.
+- App: statistics load the last four weeks at once and keep them, so switching between their days and weeks no longer waits.
 - Settings have the same limits in app and widget: 3 to 50 recent entries, idle after 1 to 240 minutes, refresh every 10 to 300 seconds.
+- App: if the server refuses to continue an entry, the app starts a new one with the same project, activity and description, like the widget.
 
 #### Fixed
-- Offline changes: with a new server address or another token in a profile, waiting changes went to the new server, where the same ids belong to other entries. They are now set aside and sent only once the profile has its old server and account back. A renewed token of the same account changes nothing.
+- Offline changes: with a new server address or another token in a profile, waiting changes went to the new server, where the same ids belong to other entries. They are now set aside and sent only once the profile has its old server and account back. A renewed token of the same account changes nothing if 2.8.0 reached the server with the old one before.
 - Offline changes could be lost when their file could not be read for a moment: the next change replaced it.
 - After switching profile or account, projects, activities, recent entries, totals, trips and the film day of the previous one stayed until the new one answered, or for good if it failed; starting one of those entries sent its ids to the new server. They are cleared at once now.
 - App: begin and end went to the server unchecked and without a time zone. The app now refuses an end before the begin and a running entry that begins in the future, as the widget does, and sends the time zone.
 - App: a manual entry that could not be saved gave no message.
 - App: closing the page before the server answered could leave duplicates when merging a film day, and a new trip missing from the list.
-- App with Clockify, Toggl Track or SolidTime: "Test connection" dropped the workspace and user it had found. In app and widget, a change of service during the test could put one service's ids into the other's profile.
+- App with Clockify, Toggl Track or SolidTime: "Test connection" dropped the workspace and user it had found. Widget: a change of service during the test could put one service's ids into the other's profile.
 - SolidTime: with nothing running, an empty entry could appear as running.
-- "Continue" no longer starts a second entry when the network failed after the server had already continued the first.
+- Widget: "Continue" no longer starts a second entry when the network failed after the server had already continued the first.
 - Terminal: a long error message on a low window pushed the footer out of view.
 
 #### Note
 - App: where you never changed them, some defaults are now those of the widget: work day 08:00 to 18:00 (was 09:00 to 17:00), idle after 15 minutes (was 10), sun and moon for Berlin (was no place). Set your own under Settings.
+- Send your offline changes before the update if the token has expired or is about to change. Changes whose account 2.8.0 could never check are set aside after a new token, and only the old token sends them.
 - Send your offline changes before going back to 2.7.0: an older version may lose changes that were set aside.
 - App: choosing another service in a profile now resets its address and workspace, as in the widget.
 
@@ -47,26 +49,28 @@ Deine Daten bleiben, wo sie hingehören: Offline gemachte Änderungen gehen nur 
 - Terminal: Die Taste u öffnet die Liste der nicht gesendeten Änderungen, zum erneuten Senden oder Verwerfen.
 
 #### Verbessert
-- Fehlermeldungen zeigen, was der Server geantwortet hat, mit einem Hinweis bei fehlendem Zugriff, fehlenden Einträgen und Serverfehlern. Eine fehlende Angabe wird benannt, statt dich Adresse und Token einrichten zu lassen.
-- Lassen sich Offline-Änderungen nicht speichern oder lesen, sagt es die Statuszeile. Eine kaputte Datei bleibt unter anderem Namen erhalten und wird nie überschrieben.
+- Fehlermeldungen zeigen, was der Server geantwortet hat, mit einem Hinweis bei fehlendem Zugriff und bei Serverfehlern. Eine fehlende Angabe wird benannt, statt dich Adresse und Token einrichten zu lassen.
+- Lassen sich Offline-Änderungen nicht speichern oder lesen, sagt es die Statuszeile. Eine kaputte Datei bleibt unter anderem Namen erhalten und wird nie überschrieben. Solange eine Datei nicht lesbar ist, liegen neue Änderungen nur im Speicher.
 - App: eine Mitteilung je Start statt zwei, und ein Wechsel der Tätigkeit wird gemeldet, wie im Widget. Widget: „Zeiterfassung läuft“ richtet sich jetzt nach der Einstellung für Mitteilungen beim Start.
-- App: Die Statistik lädt vier Wochen voraus und behält sie, das Blättern zwischen Tagen und Wochen wartet dann nicht mehr.
+- App: Die Statistik lädt die letzten vier Wochen gleich mit und behält sie, das Blättern zwischen deren Tagen und Wochen wartet dann nicht mehr.
 - Einstellungen haben in App und Widget dieselben Grenzen: 3 bis 50 letzte Einträge, Leerlauf nach 1 bis 240 Minuten, Abfrage alle 10 bis 300 Sekunden.
+- App: Lehnt der Server das Fortsetzen eines Eintrags ab, startet die App einen neuen mit gleichem Projekt, gleicher Tätigkeit und Beschreibung, wie das Widget.
 
 #### Behoben
-- Offline-Änderungen: Bekam ein Profil eine neue Serveradresse oder ein anderes Token, gingen wartende Änderungen an den neuen Server, wo dieselben Ids zu fremden Einträgen gehören. Sie werden jetzt zurückgelegt und erst gesendet, wenn das Profil wieder seinen alten Server und sein altes Konto hat. Ein erneuertes Token desselben Kontos ändert nichts.
+- Offline-Änderungen: Bekam ein Profil eine neue Serveradresse oder ein anderes Token, gingen wartende Änderungen an den neuen Server, wo dieselben Ids zu fremden Einträgen gehören. Sie werden jetzt zurückgelegt und erst gesendet, wenn das Profil wieder seinen alten Server und sein altes Konto hat. Ein erneuertes Token desselben Kontos ändert nichts, wenn 2.8.0 den Server vorher mit dem alten erreicht hat.
 - Offline-Änderungen konnten verloren gehen, wenn ihre Datei einen Moment lang nicht lesbar war: Die nächste Änderung ersetzte sie.
 - Nach einem Wechsel von Profil oder Konto blieben Projekte, Tätigkeiten, letzte Einträge, Summen, Fahrten und Drehtag des vorigen stehen, bis das neue antwortete, bei einem Fehler auch danach; ein Start daraus schickte dessen Ids an den neuen Server. Sie verschwinden jetzt sofort.
 - App: Beginn und Ende gingen ungeprüft und ohne Zeitzone an den Server. Die App lehnt jetzt wie das Widget ein Ende vor dem Beginn und einen laufenden Eintrag mit Beginn in der Zukunft ab und sendet die Zeitzone mit.
 - App: Ein Handeintrag, der sich nicht speichern ließ, gab keine Meldung.
 - App: Wer die Seite schloss, bevor der Server antwortete, konnte beim Zusammenführen eines Drehtags doppelte Einträge behalten, und eine neue Fahrt fehlte in der Liste.
-- App mit Clockify, Toggl Track oder SolidTime: „Verbindung testen“ verwarf den gefundenen Arbeitsbereich und Benutzer. In App und Widget konnte ein Dienstwechsel während des Tests die Ids des einen Dienstes ins Profil des anderen schreiben.
+- App mit Clockify, Toggl Track oder SolidTime: „Verbindung testen“ verwarf den gefundenen Arbeitsbereich und Benutzer. Widget: Ein Dienstwechsel während des Tests konnte die Ids des einen Dienstes ins Profil des anderen schreiben.
 - SolidTime: Lief nichts, konnte ein leerer Eintrag als laufend erscheinen.
-- „Weiter“ startet keinen zweiten Eintrag mehr, wenn das Netz ausfiel, nachdem der Server den ersten schon fortgesetzt hatte.
+- Widget: „Weiter“ startet keinen zweiten Eintrag mehr, wenn das Netz ausfiel, nachdem der Server den ersten schon fortgesetzt hatte.
 - Terminal: Eine lange Fehlermeldung schob in einem niedrigen Fenster die Fußzeile aus dem Bild.
 
 #### Hinweis
 - App: Wo du nie etwas eingestellt hast, gelten jetzt die Standardwerte des Widgets: Arbeitstag 08:00 bis 18:00 (vorher 09:00 bis 17:00), Leerlauf nach 15 Minuten (vorher 10), Sonne und Mond für Berlin (vorher ohne Ort). Eigene Werte setzt du in den Einstellungen.
+- Sende deine Offline-Änderungen vor dem Update, wenn das Token abgelaufen ist oder du es ändern willst. Änderungen, deren Konto 2.8.0 nie prüfen konnte, werden nach einem neuen Token zurückgelegt, und nur das alte sendet sie.
 - Sende deine Offline-Änderungen, bevor du zu 2.7.0 zurückgehst: Eine ältere Version kann zurückgelegte Änderungen verlieren.
 - App: Ein anderer Dienst in einem Profil setzt jetzt Adresse und Arbeitsbereich zurück, wie im Widget.
 
