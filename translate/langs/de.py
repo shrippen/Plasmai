@@ -364,7 +364,7 @@ T = {
     'Create tag “%1”': 'Tag „%1“ anlegen',
     'Already running.': 'Läuft bereits.',
     'Film day': 'Drehtag',
-    # Film day conflict review (P6)
+    # Film day conflict review
     'Back to the film day': 'Zurück zum Drehtag',
     'Default': 'Standard',
     'Keep server values': 'Serverwerte behalten',
@@ -427,7 +427,7 @@ T = {
     'Note': 'Notiz',
     '%1/%2': '%1/%2',
     'Note (optional)': 'Notiz (optional)',
-    # Film day: several entries per day (B3)
+    # Film day: several entries per day
     'Merge into one entry': 'Zu einem Eintrag zusammenführen',
 }
 
@@ -441,7 +441,7 @@ PLURALS = {
     '%1 day ago': ['vor %1 Tag', 'vor %1 Tagen'],
     '%1 place found.': ['%1 Ort gefunden.', '%1 Orte gefunden.'],
     'A queued film day change was dropped because the day was changed on the server meanwhile.': ['Eine wartende Drehtag-Änderung wurde verworfen, weil der Tag inzwischen auf dem Server geändert wurde.', '%1 wartende Drehtag-Änderungen wurden verworfen, weil die Tage inzwischen auf dem Server geändert wurden.'],
-    # Film day conflict review (P6)
+    # Film day conflict review
     '%1 film day differs between this device and the server.': ['%1 Drehtag unterscheidet sich zwischen diesem Gerät und dem Server.', '%1 Drehtage unterscheiden sich zwischen diesem Gerät und dem Server.'],
     '%1 film day has other values on the server than on this device. The server values are in use; pick per day which values to keep.': ['%1 Drehtag hat auf dem Server andere Werte als auf diesem Gerät. Es gelten die Serverwerte; wähle pro Tag, welche Werte bleiben sollen.', '%1 Drehtage haben auf dem Server andere Werte als auf diesem Gerät. Es gelten die Serverwerte; wähle pro Tag, welche Werte bleiben sollen.'],
     '%1 film day copied to the server.': ['%1 Drehtag auf den Server übertragen.', '%1 Drehtage auf den Server übertragen.'],
@@ -451,7 +451,7 @@ PLURALS = {
     '%1 day was rejected by the server.': ['%1 Tag wurde vom Server abgelehnt.', '%1 Tage wurden vom Server abgelehnt.'],
     '%1 film day saved on this device can be copied to the Drehzettel plugin. Days that already have other values on the server keep the server values.': ['%1 auf diesem Gerät gespeicherter Drehtag kann ins Drehzettel-Plugin übertragen werden. Tage, die auf dem Server schon andere Werte haben, behalten die Serverwerte.', '%1 auf diesem Gerät gespeicherte Drehtage können ins Drehzettel-Plugin übertragen werden. Tage, die auf dem Server schon andere Werte haben, behalten die Serverwerte.'],
     '%1 minute': ['%1 Minute', '%1 Minuten'],
-    # Film day: several entries per day (B3)
+    # Film day: several entries per day
     'Saving sets this entry from begin to end and deletes the other entry of this project on this day (%2). Its description and tags are lost.': ['Beim Speichern reicht dieser Eintrag von Beginn bis Ende, der andere Eintrag dieses Projekts an diesem Tag (%2) wird gelöscht. Seine Beschreibung und Tags gehen verloren.', 'Beim Speichern reicht dieser Eintrag von Beginn bis Ende, die %1 anderen Einträge dieses Projekts an diesem Tag (%2) werden gelöscht. Ihre Beschreibungen und Tags gehen verloren.'],
     'This project has %1 more entry on this day (%2). Saving only updates the entry shown; the work time above does not include the other one.': ['Dieses Projekt hat an diesem Tag %1 weiteren Eintrag (%2). Gespeichert wird nur der angezeigte Eintrag; die Arbeitszeit oben enthält den anderen nicht.', 'Dieses Projekt hat an diesem Tag %1 weitere Einträge (%2). Gespeichert wird nur der angezeigte Eintrag; die Arbeitszeit oben enthält die anderen nicht.'],
     'This activity has %1 more entry on this day (%2); the work time above does not include it.': ['Diese Tätigkeit hat an diesem Tag %1 weiteren Eintrag (%2); die Arbeitszeit oben enthält ihn nicht.', 'Diese Tätigkeit hat an diesem Tag %1 weitere Einträge (%2); die Arbeitszeit oben enthält sie nicht.'],

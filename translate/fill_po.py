@@ -218,14 +218,14 @@ def main():
         for msgid, forms in film_trips.PLURALS.items():
             if lang in forms:
                 trans.setdefault(msgid, {"p": forms[lang]})
-        # Offline mode (pillar 6)
+        # Offline mode
         import offline
         for msgid, val in offline.T_BY_LANG.get(lang, {}).items():
             trans.setdefault(msgid, {"s": val})
         for msgid, forms in offline.PLURALS.items():
             if lang in forms:
                 trans.setdefault(msgid, {"p": forms[lang]})
-        # Tray client (pillar 7)
+        # Tray client
         import tray
         for msgid, val in tray.T_BY_LANG.get(lang, {}).items():
             trans.setdefault(msgid, {"s": val})
