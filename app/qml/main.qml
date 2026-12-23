@@ -98,7 +98,7 @@ Kirigami.ApplicationWindow {
     readonly property var autostartService: typeof autostart !== "undefined" ? autostart : null
     readonly property var trackingNoticeService: typeof trackingNotice !== "undefined" ? trackingNotice : null
 
-    // ── Tray client (Windows, ROADMAP pillar 7): icon state, tooltip and menu, like the Plasmoid's panel icon ──
+    // ── Tray client (Windows): icon state, tooltip and menu, like the Plasmoid's panel icon ──
     Binding {
         target: root.trayService
         when: !!root.trayService

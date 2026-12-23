@@ -30,11 +30,11 @@ find_package(KF6 COMPONENTS Kirigami QUIET)
 # Qt6Keychain on every platform (Android too): API tokens never go to plain files.
 find_package(Qt6Keychain REQUIRED)
 
-# Tray client (ROADMAP pillar 7): a tray icon with the app as its popup, like the
+# Tray client: a tray icon with the app as its popup, like the
 # Plasmoid. The Windows build; elsewhere on request (-DPLASMAI_TRAY=ON, to test it).
 option(PLASMAI_TRAY "Run as a tray icon with a popup (the Windows client)" ${WIN32})
 
-# Platform services: one implementation per platform (ROADMAP pillar 5, step 3), chosen
+# Platform services: one implementation per platform, chosen
 # by what the platform offers. D-Bus (idle time, notifications) on Linux and Plasma Mobile;
 # otherwise the idle time from Windows (GetLastInputInfo) and notifications through the
 # tray icon of a tray build; none elsewhere (not offered to QML).
@@ -70,7 +70,7 @@ if(WIN32)
 else()
     list(APPEND PLASMAI_PLATFORM_SOURCES platform/autostart_none.cpp)
 endif()
-# Terminal client (`plasmai-app --tui`, ROADMAP pillar 9): desktop builds with a POSIX
+# Terminal client (`plasmai-app --tui`): desktop builds with a POSIX
 # terminal. Not on Android and not in the Windows tray build (no console there).
 if(UNIX AND NOT ANDROID)
     set(PLASMAI_TUI ON)

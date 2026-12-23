@@ -275,7 +275,7 @@ ColumnLayout {
         font.pointSize: KanteStyle.smallFont.pointSize
     }
 
-    // —— Detected trips (kimai-anfahrten, A5) ——
+    // —— Detected trips (kimai-anfahrten) ——
     KantePlasmaHeading {
     Layout.fillWidth: true
         level: 4

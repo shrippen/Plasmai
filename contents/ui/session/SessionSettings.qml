@@ -85,7 +85,7 @@ QtObject {
 
     /**
      * Data maps (pluginProbesJson) merged onto shared.json key by key, so
-     * entries another client wrote since they were loaded are kept (B9).
+     * entries another client wrote since they were loaded are kept.
      */
     function mergeMaps(patch) {
         const bases = {}

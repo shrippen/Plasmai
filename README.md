@@ -111,7 +111,7 @@ Compiled catalogs ship in `contents/locale/<lang>/LC_MESSAGES/plasma_applet_io.g
 ## Development
 
 Design decisions and UI principles: [DESIGN.md](DESIGN.md).  
-Product direction: [ROADMAP.md](ROADMAP.md).
+Plans and open work: issues on Gitea.
 
 ```bash
 plasmoidviewer -a io.github.shrippen.Plasmai -l topedge -f horizontal

@@ -13,7 +13,7 @@
 #include <QTimer>
 #include <QVariantList>
 
-// -- TrayController: the tray client (ROADMAP pillar 7) -------------------------
+// -- TrayController: the tray client -------------------------
 // A tray icon and a popup, conceptually the Plasmoid: the icon shows the timer
 // state, a left click opens the app's window as a frameless popup next to it,
 // losing focus hides it again; the right-click menu comes from QML (its texts

@@ -4,7 +4,7 @@ singleton EntryTexts 1.0 ../../contents/ui/EntryTexts.qml
 ColorLabelRow 1.0 ../../contents/ui/ColorLabelRow.qml
 CustomerColorDot 1.0 ../../contents/ui/CustomerColorDot.qml
 WrapCheckBox 1.0 WrapCheckBox.qml
-# One source with the Plasmoid (ROADMAP pillar 5, step 2): the files in contents/ui.
+# One source with the Plasmoid: the files in contents/ui.
 BarChart 1.0 ../../contents/ui/BarChart.qml
 EntryDayStrip 1.0 ../../contents/ui/EntryDayStrip.qml
 PieChart 1.0 ../../contents/ui/PieChart.qml

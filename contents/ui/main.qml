@@ -429,7 +429,7 @@ PlasmoidItem {
 
     /** This instance's configuration wins (after the settings dialog). */
     function persistShared() {
-        // Film-day data maps are written on their own (merged, B9); a
+        // Film-day data maps are written on their own (merged); a
         // stale copy here would drop what the app saved meanwhile.
         return Platform.patchShared(execSource, plasmoid.configuration,
             SharedConfig.fromConfiguration(plasmoid.configuration, { withoutDataMaps: true }))
@@ -834,7 +834,7 @@ PlasmoidItem {
         resetTrackingView()
     }
 
-    /** Open suggestions of the last 14 days, at most every 10 minutes unless forced (A5, lazy). */
+    /** Open suggestions of the last 14 days, at most every 10 minutes unless forced (lazy). */
     function loadTripSuggestions(force) {
         const ping = session.trips.ping
         if (!session.trips.canEdit || !Mileage.profileOf(ping).dawarichConfigured) {
@@ -876,7 +876,7 @@ PlasmoidItem {
         openTripSheet(Mileage.emptyForm(session.trips.ping, Mileage.dateString(new Date())), null, "")
     }
 
-    /** A3: trip linked to a Kimai entry (Recent row or the running entry). */
+    /** Trip linked to a Kimai entry (Recent row or the running entry). */
     function openTripForTimesheet(ts) {
         if (!ts) {
             return
@@ -912,7 +912,7 @@ PlasmoidItem {
         tripSuggestions = tripSuggestions.filter(function(x) { return x.id !== sg.id })
     }
 
-    /** A5: accept a detected trip as suggested. */
+    /** Accept a detected trip as suggested. */
     function acceptTripSuggestion(sg) {
         session.trips.acceptSuggestion(sg, function(r) {
             if (!r.ok) {

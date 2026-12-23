@@ -5,8 +5,8 @@
 
 /**
  * Work time of today and this week, the contract targets and the absence
- * credit: one computation for the Plasmoid and the app (ROADMAP pillar 5,
- * step 1). The views only bind the result.
+ * credit: one computation for the Plasmoid and the app. The views only bind
+ * the result.
  *
  *   load(ctx, now, callback)
  *     ├─ tracker.fetchCurrentUser        → work preferences → targets

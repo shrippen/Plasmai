@@ -139,7 +139,7 @@ QtObject {
         session.filmDay.saveDay({
             projectId: projectId, activityId: activityId, date: selectedDate,
             beginText: beginText, endText: endText, fields: fields, direct: direct,
-            // B3: the other entries of the project on this day, deleted after a successful save.
+            // The other entries of the project on this day, deleted after a successful save.
             mergeIds: (view && view.mergeOthers) ? view.otherEntryIds() : [],
             breakMinutes: (view && view.extrasVisible) ? view.effectiveBreakMinutes : 0,
             note: view ? view.noteText() : ""

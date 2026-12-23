@@ -192,7 +192,7 @@ function stampMs(value) {
 }
 
 /**
- * Stopped entries of projectId on the day other than `picked` (B3: a film
+ * Stopped entries of projectId on the day other than `picked` (a film
  * day is one entry; more entries of the same project make the shown work
  * time wrong). With activityIdOf only entries of picked's activity count:
  * travel and other activities that day are no second film day. Sorted by
@@ -253,7 +253,7 @@ function daySpan(entries) {
 //   breakMinutes    null = the ruleset default (defaultBreakMinutes)
 //   surchargeDay    server `productionDay` ("Zuschlagstag", day 1–7 of the
 //                   TV FFS calendar week for the 6th/7th-day surcharge), null = automatic
-// and one renamed field (decision D7): the local `productionDay` counter is
+// and one renamed field: the local `productionDay` counter is
 // the production's running shooting day, i.e. the server's shootingDayNumber.
 //
 //   local               API

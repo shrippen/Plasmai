@@ -6,10 +6,9 @@
 .import "./dateTimeFormat.js" as DTF
 
 /**
- * Timer session rules shared by the Plasmoid and the app (ROADMAP pillar 5,
- * step 1): when idle time asks, what the idle dialog keeps, where a discard
- * ends the entry, when "nothing is tracking" reminds. The views keep the
- * dialogs, texts and requests.
+ * Timer session rules shared by the Plasmoid and the app: when idle time asks,
+ * what the idle dialog keeps, where a discard ends the entry, when "nothing is
+ * tracking" reminds. The views keep the dialogs, texts and requests.
  */
 
 /** Idle this short (ms) counts as "back" after the user kept idle time. */

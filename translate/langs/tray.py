@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Tray client (ROADMAP pillar 7) strings: the tray icon's menu. Merged by
+"""Tray client strings: the tray icon's menu. Merged by
 fill_po.py after the per-language dictionaries (entries there win).
 
 Column order: de, fr, es, it, nl, pt_BR, pl, uk, ru, ja, zh_CN

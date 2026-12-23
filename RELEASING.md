@@ -83,10 +83,11 @@ export PLASMAI_KEY_PASSWORD='...'
 ./scripts/build-android.sh release
 ```
 
-### 4.3 Creating the release keystore (not done — needs a human-chosen password)
+### 4.3 The release keystore (done 2026-09-27, do not create a new one)
 
-I did not generate this: the password needs to be chosen and stored by whoever holds it, not
-invented by me. One-time, on any machine with a JDK:
+It exists and is stored as GitHub secrets; a test run signed with it (SHA-256
+`53f20859…2631a`). A new key would stop installed APKs from updating. For reference, it was
+created once with:
 
 ```bash
 keytool -genkeypair -v -keystore plasmai-release.jks -alias plasmai \

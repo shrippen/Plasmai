@@ -1,4 +1,4 @@
-﻿; Plasmai for Windows: the tray client (ROADMAP pillar 7) as an installer.
+﻿; Plasmai for Windows: the tray client as an installer.
 ; Built by scripts/package-windows.sh (release.yml, job "windows"):
 ;   iscc /DAppVersion=<version> /DSourceDir=<deployed app> /DOutputDir=<dir> plasmai.iss
 ;

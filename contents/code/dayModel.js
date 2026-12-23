@@ -4,7 +4,7 @@
 .import "./dateTimeFormat.js" as DTF
 
 /**
- * Entries as a day and as a week, for the layouts (ROADMAP "Layouts"):
+ * Entries as a day and as a week, for the popup layouts:
  * the day band, the ring and the gap prompt read blocks() and gaps(), the
  * timesheet grid reads weekGrid(). No requests, no Qt types: the TUI loads
  * this file too.

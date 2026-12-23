@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Offline mode (ROADMAP pillar 6) strings. Merged by fill_po.py after the
+"""Offline mode strings. Merged by fill_po.py after the
 per-language dictionaries (entries there win).
 
 Column order: de, fr, es, it, nl, pt_BR, pl, uk, ru, ja, zh_CN

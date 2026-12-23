@@ -127,7 +127,7 @@ function hasId(value) {
 }
 
 /**
- * D1 engagement list of dateStr (cached 1 h per profile+date in memo).
+ * Engagement list of dateStr (cached 1 h per profile+date in memo).
  * callback(list) or callback(null) without the "engagements" feature or on
  * an error.
  */
@@ -164,7 +164,7 @@ function loadEngagements(ctx, dateStr, callback) {
 }
 
 /**
- * Ruleset name of the project's engagement on dateStr, from the D1 list
+ * Ruleset name of the project's engagement on dateStr, from the engagement list
  * or engagement-status for older plugins.
  */
 function loadRulesetName(ctx, projectId, dateStr, callback) {
@@ -187,7 +187,7 @@ function loadRulesetName(ctx, projectId, dateStr, callback) {
     })
 }
 
-/** The day's engagements (D1), [] without an engagement, the feature or the plugin. */
+/** The day's engagements, [] without an engagement, the feature or the plugin. */
 function dayEngagements(ctx, dateStr, callback) {
     if (ctx.mode === Mode.NO_PLUGIN || ctx.mode === Mode.NO_PERMISSION) {
         callback([])
@@ -368,7 +368,7 @@ function loadDay(ctx, projectId, dateStr, callback) {
  * else the project's longest. With preferSelected the chosen project wins (the
  * engagement chooser). ids = { projectOf, activityOf } read an entry's project
  * and activity id. callback({ projectId, engagement, engagements, match,
- * others, day, activityIds }): `engagement` is the D1 entry of projectId (or
+ * others, day, activityIds }): `engagement` is the engagement-list entry of projectId (or
  * null), `day` from loadDay(), `others` further entries of the film day's
  * activity only. With the engagement's whitelist `activityIds` (plugin) only
  * whitelisted entries are film time, as in the plugin's begin and end of the
@@ -541,7 +541,7 @@ function saveNote(ctx, req, callback) {
 }
 
 /**
- * Delete the other entries of a merged film day (B3), one by one.
+ * Delete the other entries of a merged film day, one by one.
  * callback({ deleted, failed: [{ id, error }] }). Failures do not stop the
  * rest; the caller reports them.
  */
