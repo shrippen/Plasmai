@@ -430,7 +430,7 @@ function parseMapJson(text) {
 }
 
 /**
- * Three-way merge of a JSON map (B9): the top-level keys that changed from
+ * Three-way merge of a JSON map: the top-level keys that changed from
  * baseJson (what this process last saw) to nextJson (what it wants to
  * write) are applied onto freshJson (what is on disk now, possibly written
  * by the other app). Keys nobody here touched keep the disk value, so a

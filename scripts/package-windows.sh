@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Build the Windows tray client (app/, ROADMAP pillar 7) and package it: an installer
+# Build the Windows tray client (app/) and package it: an installer
 # (Inno Setup, packaging/windows/plasmai.iss) and a zip of the same files.
 #
 # Runs in Git Bash on Windows with MSVC in the environment (vcvars), Qt 6 on PATH

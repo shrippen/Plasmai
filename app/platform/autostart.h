@@ -2,7 +2,7 @@
 
 #include <QObject>
 
-// -- Autostart: start with the user session (the tray client, ROADMAP pillar 7) --
+// -- Autostart: start with the user session (the tray client) --
 // One implementation per platform, chosen in CMakeLists.txt:
 //   autostart_win.cpp    Windows: HKCU\Software\Microsoft\Windows\CurrentVersion\Run
 //   autostart_none.cpp   elsewhere: not supported, not offered to QML

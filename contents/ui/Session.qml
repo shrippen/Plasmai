@@ -4,7 +4,7 @@ import "../code/sharedConfig.js" as SharedConfig
 import "session"
 
 /**
- * The session layer (ROADMAP pillar 8): everything a view needs of the
+ * The session layer: everything a view needs of the
  * tracker, without a view. QtQml only, so the terminal client runs it
  * without a window. Views bind to its parts and call their actions; only
  * the layer talks to providers and Platform.

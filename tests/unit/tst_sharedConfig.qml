@@ -246,7 +246,7 @@ TestCase {
         compare(SharedConfig.coerceInt(999, 15, 1, 240), 240)
     }
 
-    // ── B9: data maps are merged, not replaced ──
+    // ── Data maps are merged, not replaced ──
 
     function test_mergeMapJsonKeepsOtherWriters() {
         var base = JSON.stringify({ a: { n: 1 }, b: { n: 2 } })

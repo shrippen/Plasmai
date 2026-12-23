@@ -33,7 +33,6 @@ MIGRATION = {
     "docs/index.html",
     "DESIGN.md",
     "RELEASING.md",
-    "RELEASE-TODO.md",
 }
 
 

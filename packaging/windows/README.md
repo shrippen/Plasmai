@@ -1,6 +1,6 @@
 # Windows: the tray client
 
-The app (`app/`) built for Windows is a tray client (ROADMAP pillar 7): a tray icon with the
+The app (`app/`) built for Windows is a tray client: a tray icon with the
 app as its popup, like the Plasmoid in the Plasma panel. `PLASMAI_TRAY` is on by default for
 Windows (`app/CMakeLists.txt`); on Linux it can be switched on to try it (`-DPLASMAI_TRAY=ON`,
 needs a tray host).

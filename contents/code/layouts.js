@@ -1,7 +1,7 @@
 .pragma library
 
 /**
- * Popup layouts (ROADMAP "Layouts"): which main view the popup and the app
+ * Popup layouts: which main view the popup and the app
  * show. One shared key, `layout`; the setup wizard asks how someone works
  * and picks the layout from the answer.
  *

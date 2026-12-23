@@ -231,7 +231,7 @@ TestCase {
         compare(api.breakMinutes, null)
         compare(api.catering, false)
         compare(api.category, "holiday")
-        compare(api.shootingDayNumber, null)   // local 0 = not set (B5)
+        compare(api.shootingDayNumber, null)   // local 0 = not set
         compare(api.productionDay, null)
         compare(api.note, null)
     }

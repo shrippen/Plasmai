@@ -6,7 +6,7 @@
 .import "./offlineOwner.js" as Owner
 
 /**
- * Offline layer (ROADMAP pillar 6), Kimai only. A session wraps the tracker:
+ * Offline layer, Kimai only. A session wraps the tracker:
  * pages keep their calls, the session answers them when the network is gone.
  *
  *   read  ──► server ──ok──► snapshot (on disk) ──► answer (+ pending ops laid over)

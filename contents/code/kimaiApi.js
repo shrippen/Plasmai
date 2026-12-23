@@ -827,7 +827,7 @@ function isValidDateString(dateStr) {
     return /^\d{4}-\d{2}-\d{2}$/.test(String(dateStr || ""))
 }
 
-/** D1: engagements active on dateStr: [{engagementId, projectId, projectName, rulesetName, …}]. */
+/** Engagements active on dateStr: [{engagementId, projectId, projectName, rulesetName, …}]. */
 function fetchDrehzettelEngagements(kimaiUrl, apiToken, dateStr, callback) {
     drehzettelRequest("GET", kimaiUrl, apiToken, "/v1/engagements" + drehzettelQuery(null, dateStr), undefined, function(result) {
         if (result.ok && !Array.isArray(result.data)) {
@@ -863,7 +863,7 @@ function putFilmDay(kimaiUrl, apiToken, projectId, dateStr, patch, callback) {
     drehzettelRequest("PUT", kimaiUrl, apiToken, filmDayEndpoint(projectId, dateStr), patch || {}, callback)
 }
 
-/** D5: calculated day (workMinutes, overtime, payCents, currency, …). */
+/** Calculated day (workMinutes, overtime, payCents, currency, …). */
 function fetchDaySummary(kimaiUrl, apiToken, projectId, dateStr, callback) {
     if (!isValidDateString(dateStr)) {
         callback(ProviderUtil.fail({ type: ProviderUtil.ErrorType.InvalidInput, status: 0, detail: "invalid date", code: "invalid_date" }))

@@ -7,7 +7,7 @@ import "shared"
 import "Kante"
 
 /**
- * Trips of the kimai-anfahrten plugin (A4): the month's logbook, detected
+ * Trips of the kimai-anfahrten plugin: the month's logbook, detected
  * trips (Dawarich) to accept or dismiss, "Log trip" and "Commute today".
  */
 Kirigami.Page {

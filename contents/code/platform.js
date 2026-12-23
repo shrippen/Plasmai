@@ -116,7 +116,7 @@ var _sharedChain = null
 /**
  * Load shared.json, merge patch, save. With `bases` ({ key: json last seen }),
  * data-map keys (SharedConfig.DATA_MAP_KEYS) are three-way merged onto the
- * file (B9). Resolves with the patch that was written.
+ * file. Resolves with the patch that was written.
  */
 function patchShared(dataSource, configuration, patch, bases) {
     function run() {

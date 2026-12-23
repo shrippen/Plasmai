@@ -3,7 +3,7 @@ import QtTest
 import "../../contents/code/platform.js" as Platform
 import "../../contents/code/localFile.js" as LocalFile
 
-/** platform.js patchShared: serialized read-modify-write and data-map merge (B9). */
+/** platform.js patchShared: serialized read-modify-write and data-map merge. */
 TestCase {
     name: "PlatformShared"
 

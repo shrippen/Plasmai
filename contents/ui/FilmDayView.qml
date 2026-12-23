@@ -76,7 +76,7 @@ ColumnLayout {
     /** "Enter times instead" on the Start screen. */
     property bool manualRequested: false
     readonly property string shownPhase: phase === "before" && manualRequested ? "manual" : phase
-    /** The day's engagement in use (D1 entry, or null) and all of the day's engagements. */
+    /** The day's engagement in use (engagement-list entry, or null) and all of the day's engagements. */
     property var engagement: null
     property var engagements: []
     /** Production shooting day (the engagement's shooting days so far), 0 = unknown. */
@@ -92,7 +92,7 @@ ColumnLayout {
     readonly property bool hasFilmActivity: projectCombo.currentIndex >= 0 && activityCombo.currentIndex >= 0
 
     /**
-     * B3: further stopped entries of the picked project on this day besides
+     * Further stopped entries of the picked project on this day besides
      * the one shown. Saving updates only the shown entry unless the user
      * merges them (mergeOthers: the caller deletes these after the save).
      */
@@ -827,7 +827,7 @@ ColumnLayout {
         onClicked: root.tripRequested()
     }
 
-    /** B3: more entries of the film day's activity on this day. */
+    /** More entries of the film day's activity on this day. */
     ColumnLayout {
         Layout.fillWidth: true
         visible: root.otherEntries.length > 0 && root.shownPhase === "done"

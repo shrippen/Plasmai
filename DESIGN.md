@@ -41,6 +41,25 @@ typography stack, badge format, and social-preview spec.
   Clockify, Toggl Track, and SolidTime are real implementations against public
   APIs but experimental until verified with live accounts.
 
+### Not building
+
+- App/window auto-tracker, screenshots, Pomodoro as the product, mini window.
+- Invoicing, expenses, custom fields, team dashboards; a local time database.
+  Plasmai stays an API client.
+- A desktop standalone window or "minimize to tray" on Linux (Windows has the
+  tray client).
+- Compiled binaries in the Store plasmoid; KRunner, if ever, is a separate
+  package.
+- Per-provider color UI, color distinction or clash maintenance (a separate
+  Kimai plugin does that).
+- A click on the panel icon never starts or stops.
+- Global shortcuts and script/D-Bus control (tried in 1.5) and a logind
+  shutdown/reboot hold (tried in 1.6) were reverted. Do not re-add them without
+  a new decision here.
+- A Node variant of the terminal client: the app binary already has the engine,
+  the token store and the files. The terminal client has no features of its own;
+  capability flags as everywhere.
+
 ---
 
 ## Architecture
@@ -469,7 +488,7 @@ read as Kante. It is the design system's `KanteStyle.Kind.KanteLight`:
   - *Done* (a stopped entry): begin and end edit in place and save directly
     (debounced); the extras save directly as well.
   - Past days without an entry show the manual form (Save / Cancel).
-- The engagement is the day's (D1 list, `?date=`); the pencil on the card picks
+- The engagement is the day's (engagement list, `?date=`); the pencil on the card picks
   another engagement or any project and activity. The production's shooting day
   is never entered: it is the count of distinct days with entries of the film
   activity since the engagement's `validFrom` (`FilmDaySync.productionDay`,
@@ -503,7 +522,7 @@ read as Kante. It is the design system's `KanteStyle.Kind.KanteLight`:
   not have — an older plugin — are never sent, so extra pay is hidden there). A
   failed PUT is reported ("begin and end were saved, the extras were not"); the
   user saves again.
-- Field mapping (decision D7): Plasmai's old "production day" counter is the
+- Field mapping: Plasmai's old "production day" counter is the
   production's running shooting day → `shootingDayNumber` ("Production shooting
   day"). The server's `productionDay` is a separate override for the day of the
   TV FFS calendar week that drives the 6th/7th-day surcharge ("Surcharge day
@@ -761,7 +780,7 @@ read as Kante. It is the design system's `KanteStyle.Kind.KanteLight`:
 ## Offline
 
 Bad reception on set: Plasmai keeps working and syncs once the server answers
-(`offline.js`, `offlineState.js`, `offlineOutbox.js`, ROADMAP pillar 6). Kimai only; other providers pass through.
+(`offline.js`, `offlineState.js`, `offlineOutbox.js`). Kimai only; other providers pass through.
 
 - **One layer at the tracker**: a session wraps the provider API with the same
   calls, so pages do not know about it. Reads go to the server first; a network
@@ -775,7 +794,9 @@ Bad reception on set: Plasmai keeps working and syncs once the server answers
   answer with a local result (`local:…` ids). A later change of an entry not
   sent yet goes into its create (a stop becomes its end). Offline-capable:
   start, stop, add, edit and delete an entry, continue a recent one, film day
-  extras. Online only (disabled offline, with a hint): create customer, project
+  extras, trips. Trips have no conflict check (the plugin has no single-trip
+  read): last writer wins. No Android background sync (WorkManager).
+  Online only (disabled offline, with a hint): create customer, project
   or activity, split, film day "merge", idle "discard", switching profiles.
 - **Replay** after every good answer (and in the app when the network comes
   back), strictly in order, stopping at the first op that does not go through.
@@ -851,7 +872,7 @@ Bad reception on set: Plasmai keeps working and syncs once the server answers
 
 ## Windows tray client
 
-The app built for Windows (`PLASMAI_TRAY`, ROADMAP pillar 7). The Plasmoid's
+The app built for Windows (`PLASMAI_TRAY`). The Plasmoid's
 rules hold: a click on the icon opens, never starts or stops.
 
 - **Icon**: the app icon; while tracking with a red dot (Kante's running

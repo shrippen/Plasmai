@@ -109,6 +109,15 @@ adb install plasmai-aligned.apk
 Installiere Qt 6.8+ mit Android Kit via [Qt Online Installer](https://www.qt.io/download-qt-installer),
 öffne `app/CMakeLists.txt` in Qt Creator, wähle Android-Kit, Build → Run.
 
+## Testen
+
+- **Android:** `./scripts/build-android.sh debug`, `adb install -r dist/android/plasmai-app.apk`,
+  Screenshots mit `adb exec-out screencap -p`. Vorher prüfen, dass Plasmai im Vordergrund ist
+  (`adb shell dumpsys window | grep mCurrentFocus`): das Gerät kann ein Alltagsgerät sein.
+- **Plasma Mobile ohne Gerät:** mit `-DPLASMAI_TEST_DRIVER=ON` bauen und unter
+  `QT_QPA_PLATFORM=offscreen QT_QPA_PLATFORMTHEME=kde` (Stil `org.kde.desktop`) starten;
+  Skriptsprache in `app/testdriver.h`.
+
 ## Plattformspezifische Hinweise
 
 ### shared.json Interop
