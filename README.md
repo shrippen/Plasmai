@@ -1,6 +1,6 @@
 # Plasmai
 
-A KDE Plasma 6 panel widget for time tracking — Kimai, Clockify, Toggl Track, or SolidTime.
+A KDE Plasma 6 panel widget for time tracking with Kimai, Clockify, Toggl Track, or SolidTime, plus an app for Android, Linux (desktop and Plasma Mobile), and Windows (tray).
 
 **Plugin ID:** `io.github.shrippen.Plasmai`  
 **Repository:** https://github.com/shrippen/Plasmai
@@ -17,7 +17,7 @@ A KDE Plasma 6 panel widget for time tracking — Kimai, Clockify, Toggl Track, 
 - Manual time entries (+) and a secondary statistics view with charts
 - Trips (Kimai with the [kimai-anfahrten](https://github.com/shrippen/kimai-anfahrten) plugin): log a trip, optionally linked to a time entry (Recent row menu, running entry), accept or dismiss trips detected from Dawarich, "Commute today" and the month's logbook in the app, km in the statistics. Can be turned off in the settings
 - Optional style **Kante** (Display settings): Plasmai's own warm, square look with monospace figures instead of Breeze; the default follows the Plasma theme
-- Film day view (Kimai with the [kimai-drehzettel-bundle](https://github.com/shrippen/kimai-drehzettel-bundle) plugin): shooting-day entry modeled on the Android TimeSheet app — begin/end/break, catering, day category/type, production-day counter, extra pay, note. The Kimai entry itself saves normally; the film-specific extras live in the plugin and are never kept on the device. Without the plugin (or without its view permission) the film day is hidden, like trips without the Anfahrten plugin
+- Film day view (Kimai with the [kimai-drehzettel-bundle](https://github.com/shrippen/kimai-drehzettel-bundle) plugin): shooting-day entry modeled on the Android TimeSheet app — begin/end/break, catering, day category/type, production-day counter, extra pay, note. The Kimai entry itself saves normally; the film-specific extras live in the plugin; the device keeps a copy only for offline mode. Without the plugin (or without its view permission) the film day is hidden, like trips without the Anfahrten plugin
 - Recent activities and pinned favorites (customer colors)
 - Tags and billable on new and running entries (Kimai/Toggl tags; all providers for billable)
 - Edit, delete, and split stopped Recents from the overflow menu
@@ -25,6 +25,7 @@ A KDE Plasma 6 panel widget for time tracking — Kimai, Clockify, Toggl Track, 
 - Multiple profiles per service; API tokens stored in KWallet
 - Backends: **Kimai**, **Clockify**, **Toggl Track**, **SolidTime**
 - Searchable project/activity pickers
+- Offline mode (Kimai): timer, entries, film day details, and trips changed without a connection are kept on the device and sent later; refused or conflicting changes wait for retry, overwrite, or discard
 - Today/week work summary (Kimai work contract; remaining hours skip vacation/holidays when kimai-holiday-bundle or the official WorkContract plugin is installed)
 - Day sparkline: zoomed work-hours bar, sun/moon/work arcs, overtime segments, hour ticks
 - Shared settings across all widget instances
@@ -34,13 +35,17 @@ A KDE Plasma 6 panel widget for time tracking — Kimai, Clockify, Toggl Track, 
 
 ## Requirements
 
-- KDE Plasma 6
-- `secret-tool` (libsecret / libsecret-tools)
-- `notify-send` (libnotify) for desktop notifications
+- KDE Plasma 6 (widget)
+- `secret-tool` (libsecret / libsecret-tools; Linux)
+- `notify-send` (libnotify; Linux) for desktop notifications
 - `xprintidle` (X11) or `loginctl` / ScreenSaver (Wayland) for idle detection; optional
 - A supported time tracker with API access
 
-## Installation (from source)
+## Installation
+
+### Widget
+
+From source:
 
 ```bash
 git clone https://github.com/shrippen/Plasmai.git
@@ -64,6 +69,10 @@ curl -fsSL https://github.com/shrippen/Plasmai/releases/latest/download/install-
 ```
 
 Or download a `.plasmoid` yourself and run `kpackagetool6 -i <file> -t Plasma/Applet` (`-u` to update).
+
+### App
+
+The [GitHub releases](https://github.com/shrippen/Plasmai/releases) carry the Android APK, a Linux AppImage and Flatpak bundle, and a Windows installer and zip. Build from source: [app/BUILD.md](app/BUILD.md).
 
 ## Setup
 
@@ -110,6 +119,8 @@ Compiled catalogs ship in `contents/locale/<lang>/LC_MESSAGES/plasma_applet_io.g
 
 ## Development
 
+Code layout: [ARCHITECTURE.md](ARCHITECTURE.md).
+
 Design decisions and UI principles: [DESIGN.md](DESIGN.md).  
 Plans and open work: issues on Gitea.
 
@@ -124,7 +135,7 @@ plasmoidviewer -a io.github.shrippen.Plasmai
 ./tests/run.sh
 ```
 
-QML unit tests cover the `.js` libraries. pytest launches `plasmoidviewer`,
+QML unit tests cover the `.js` libraries (also under several locales). pytest checks the app pages and the sources; it also launches `plasmoidviewer`,
 clicks applet chrome (not live Start/Stop/Continue/favorites), and fails if
 plasmoidviewer or plasmashell logs QML errors. See [tests/README.md](tests/README.md).
 
