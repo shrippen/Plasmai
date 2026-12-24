@@ -1,4 +1,4 @@
-Plasmai is a time tracking app for <b>Kimai</b>. It works with the data on your server; your phone, the Plasma widget and the web show the same entries. The device keeps only a copy for offline mode.
+Plasmai is a time tracking app for <b>Kimai</b>. It works with the data on your server; your phone, the Plasma widget and the web show the same entries. For offline mode the device keeps a copy, and your changes until they are sent.
 
 <b>Features</b>
 <ul>

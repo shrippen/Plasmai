@@ -24,10 +24,10 @@ import "Controls" as Controls
  * production shooting day is counted from the engagement's entries, never
  * typed.
  *
- * The extras live only in the Drehzettel plugin on the server; the caller
- * (filmDaySync.js) passes the state as `mode`. Only "server" shows them.
- * Without the plugin, without an engagement or permission, or while the
- * server cannot be reached, only begin and end are saved. The earnings
+ * The extras live in the Drehzettel plugin on the server; the caller
+ * (filmDaySync.js) passes the state as `mode`. Only "server" shows them, also
+ * for a cached day offline. Without the plugin, an engagement or permission, or
+ * when the day cannot be loaded, only begin and end are saved. The earnings
  * figure comes from the plugin's day summary; it is never calculated
  * client-side.
  */

@@ -514,7 +514,7 @@ read as Kante. It is the design system's `KanteStyle.Kind.KanteLight`:
   - Film-day GET 404 (`no_engagement`) → extras hidden, same hint. Missing
     `drehzettel` permission (`ping.permissions.view` false or 403) → same, with
     a permission hint.
-  - Network/5xx → extras hidden, "only begin and end can be saved right now".
+  - Network/5xx and the day not in the cache → extras hidden, "only begin and end can be saved right now".
   - Project or day change reloads the day, which is also the engagement check.
     The `user` parameter is never sent (own data only).
 - **Save is two-step**: timesheet first, then `PUT` with **only the keys that differ
