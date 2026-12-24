@@ -5,7 +5,7 @@
  * Film-day extras (break, catering, day category/type, production shooting
  * day, extra pay, note) for the Filmday view. They live only in
  * kimai-drehzettel-bundle on the server (mapping below, orchestration in
- * filmDaySync.js); Plasmai keeps no copy on the device.
+ * filmDaySync.js); the device keeps a copy only for offline mode.
  * Values mirror the plugin's enum strings.
  */
 
