@@ -11,8 +11,8 @@
  * the extras, loading a day, the two-step save (Kimai timesheet, then
  * film-day PUT) and the note (the timesheet's description, saveNote).
  *
- * Online only: the extras live in the plugin on the server. Plasmai keeps
- * no copy on the device and queues nothing; a failed write is reported.
+ * The extras live in the plugin on the server; the offline layer keeps the
+ * day cache on disk and queues writes. A refused write is reported.
  *
  *   ctx = {
  *     url, token,          Kimai server and API token of the active profile

@@ -1,4 +1,4 @@
-Plasmai ist eine Zeiterfassungs-App für <b>Kimai</b>. Sie arbeitet nur mit den Daten auf deinem Server; auf dem Gerät bleibt nichts liegen. Handy, Plasma-Widget und Web zeigen deshalb immer dieselben Einträge.
+Plasmai ist eine Zeiterfassungs-App für <b>Kimai</b>. Sie arbeitet mit den Daten auf deinem Server; Handy, Plasma-Widget und Web zeigen dieselben Einträge. Für den Offline-Modus liegen auf dem Gerät eine Kopie und deine Änderungen, bis sie gesendet sind.
 
 <b>Funktionen</b>
 <ul>

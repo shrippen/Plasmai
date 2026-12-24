@@ -16,11 +16,11 @@
   <description>
     <p>
       Plasmai is a time tracking app for Kimai, made for Plasma Mobile and the Linux desktop.
-      It works with the data on your server only: nothing is kept on the device.
+      It works with the data on your server. For offline mode the device keeps a copy, and your changes until they are sent.
     </p>
     <p xml:lang="de">
       Plasmai ist eine Zeiterfassungs-App für Kimai, gemacht für Plasma Mobile und den Linux-Desktop.
-      Sie arbeitet nur mit den Daten auf deinem Server; auf dem Gerät bleibt nichts liegen.
+      Sie arbeitet mit den Daten auf deinem Server. Für den Offline-Modus liegen auf dem Gerät eine Kopie und deine Änderungen, bis sie gesendet sind.
     </p>
     <ul>
       <li>Start, stop and switch timers; edit the running entry</li>
