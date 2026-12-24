@@ -11,9 +11,8 @@
  * the extras, loading a day, the two-step save (Kimai timesheet, then
  * film-day PUT) and the note (the timesheet's description, saveNote).
  *
- * The extras live in the plugin on the server. For offline mode the offline
- * layer keeps the day cache on disk and queues writes; a refused write is
- * reported.
+ * The extras live in the plugin on the server; the offline layer keeps the
+ * day cache on disk and queues writes. A refused write is reported.
  *
  *   ctx = {
  *     url, token,          Kimai server and API token of the active profile
